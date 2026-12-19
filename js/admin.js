@@ -169,7 +169,10 @@
         text: 'WhatsApp'
       })
     ]);
-    if (x.email) actions.appendChild(el('a', { 'class': 'btn btn--outline btn--small', href: 'mailto:' + x.email, text: 'Email' }));
+    // Only build a mail link for a plain address, so odd text from the public form cannot add extra mail fields.
+    if (x.email && /^[^\s@,;?&#<>]+@[^\s@,;?&#<>]+\.[^\s@,;?&#<>]+$/.test(x.email)) {
+      actions.appendChild(el('a', { 'class': 'btn btn--outline btn--small', href: 'mailto:' + encodeURI(x.email), text: 'Email' }));
+    }
     box.appendChild(actions);
 
     var dl = el('dl');

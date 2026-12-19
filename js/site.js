@@ -146,6 +146,9 @@
       var v = val(f);
       if (v.length < LIMITS[f].min || v.length > LIMITS[f].max) errors[f] = LIMITS[f].msg;
     });
+    if (!errors.phone && !/^[0-9+ ().-]+$/.test(val('phone'))) {
+      errors.phone = 'Use digits only, with spaces, + or - if you need them. For example 025 660 1032.';
+    }
 
     var contact = form.elements.preferred_contact.value;
     var email = val('email');
@@ -207,7 +210,7 @@
       var contact = form.elements.preferred_contact.value;
 
       // Spam trap: real visitors never see or fill this hidden field.
-      if (form.elements.website.value) { showThanks(fullName, contact); return; }
+      if (form.elements.fax_ref.value) { showThanks(fullName, contact); return; }
 
       var payload = {
         full_name: fullName,
