@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en-GH">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Admin | Khourageous Electrical Engineering Hub</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Public+Sans:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="/css/styles.css">
+  <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body class="admin-body">
+  <header class="site-header">
+    <div class="container site-header__row">
+      <span class="brand">
+        <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+          <rect x="2" y="2" width="28" height="28" rx="5" fill="#f2c200"/>
+          <path d="M18.5 6 9 18.2h6L13.5 26 23 13.8h-6z" fill="#14212b"/>
+        </svg>
+        <span class="brand__name">Admin<small>Khourageous Electrical Engineering Hub</small></span>
+      </span>
+      <div class="header-actions">
+        <span id="who" class="who" hidden></span>
+        <button class="btn btn--outline btn--small" id="signout-btn" type="button" hidden>Sign out</button>
+      </div>
+    </div>
+  </header>
+  <div class="stripe" aria-hidden="true"></div>
+
+  <main class="container admin" id="main">
+    <div class="form__status" id="admin-status" role="status" aria-live="polite" data-kind=""></div>
+
+    <section id="login-view" aria-labelledby="login-title">
+      <h1 id="login-title" class="admin-title">Sign in</h1>
+      <form class="form login" id="login-form" novalidate>
+        <div class="field">
+          <label for="login-email">Email</label>
+          <input type="email" id="login-email" autocomplete="username" required>
+        </div>
+        <div class="field">
+          <label for="login-password">Password</label>
+          <input type="password" id="login-password" autocomplete="current-password" required>
+        </div>
+        <button class="btn btn--primary" type="submit" id="login-btn">Sign in</button>
+      </form>
+    </section>
+
+    <section id="app-view" hidden>
+      <div class="tabs" role="tablist" aria-label="Admin sections">
+        <button class="tab" role="tab" id="tab-enq" aria-selected="true" aria-controls="panel-enq" type="button">Enquiries</button>
+        <button class="tab" role="tab" id="tab-proj" aria-selected="false" aria-controls="panel-proj" tabindex="-1" type="button">Projects</button>
+      </div>
+
+      <div id="panel-enq" role="tabpanel" aria-labelledby="tab-enq">
+        <div class="toolbar">
+          <div class="field">
+            <label for="enq-filter">Show</label>
+            <select id="enq-filter">
+              <option value="all">All enquiries</option>
+              <option value="new">New</option>
+              <option value="contacted">Contacted</option>
+              <option value="quoted">Quoted</option>
+              <option value="scheduled">Scheduled</option>
+              <option value="in_progress">In progress</option>
+              <option value="completed">Completed</option>
+              <option value="closed">Closed</option>
+              <option value="spam">Spam</option>
+            </select>
+          </div>
+          <button class="btn btn--outline btn--small" id="enq-refresh" type="button">Refresh</button>
+          <p class="count" id="enq-count"></p>
+        </div>
+        <div class="split">
+          <ul class="enq-list" id="enq-list"></ul>
+          <div class="detail" id="enq-detail" tabindex="-1">
+            <p class="muted">Choose an enquiry to see the details.</p>
+          </div>
+        </div>
+      </div>
+
+      <div id="panel-proj" role="tabpanel" aria-labelledby="tab-proj" hidden>
+        <h2 class="admin-title">Add a project</h2>
+        <p class="muted">Only add real, completed work. New projects stay hidden from the public until you tick &ldquo;Show on the website&rdquo;.</p>
+        <form class="form" id="proj-form" novalidate>
+          <div class="row-2">
+            <div class="field">
+              <label for="p-title">Project title</label>
+              <input type="text" id="p-title" maxlength="140" required>
+            </div>
+            <div class="field">
+              <label for="p-category">Category</label>
+              <input type="text" id="p-category" maxlength="100" required placeholder="For example: Domestic wiring">
+            </div>
+          </div>
+          <div class="row-2">
+            <div class="field">
+              <label for="p-location">Location <span class="hint">(optional)</span></label>
+              <input type="text" id="p-location" maxlength="120">
+            </div>
+            <div class="field">
+              <label for="p-date">Date completed <span class="hint">(optional)</span></label>
+              <input type="date" id="p-date">
+            </div>
+          </div>
+          <div class="field">
+            <label for="p-desc">Description</label>
+            <textarea id="p-desc" maxlength="2000"></textarea>
+          </div>
+          <div class="row-2">
+            <div class="field">
+              <label for="p-image">Photo <span class="hint">(JPG, PNG or WebP, up to 5 MB)</span></label>
+              <input type="file" id="p-image" accept="image/jpeg,image/png,image/webp">
+            </div>
+            <div class="field">
+              <label for="p-order">Display order <span class="hint">(smaller numbers first)</span></label>
+              <input type="number" id="p-order" value="0" min="0" max="9999">
+            </div>
+          </div>
+          <div class="check">
+            <input type="checkbox" id="p-publish">
+            <label for="p-publish">Show on the website</label>
+          </div>
+          <button class="btn btn--primary" type="submit" id="p-save">Save project</button>
+        </form>
+
+        <h2 class="admin-title">Your projects</h2>
+        <ul class="proj-list" id="proj-list"></ul>
+      </div>
+    </section>
+  </main>
+
+  <script src="/js/config.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/admin.js"></script>
+</body>
+</html>
